@@ -1,5 +1,5 @@
 # Use the official Go image as the base image
-FROM golang:1.24-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 # Set the working directory inside the container
 WORKDIR /app
@@ -11,7 +11,7 @@ COPY . .
 RUN go build -o app .
 
 ## Here create the new container that will server as the runner. Copy in the build output.
-FROM alpine:3.21
+FROM alpine:3.25
 
 # Set the working directory inside the container
 WORKDIR /app
